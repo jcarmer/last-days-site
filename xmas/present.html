@@ -242,4 +242,39 @@
 
       const setPosition = (percent) => {
         currentPercent = Math.max(0, Math.min(100, percent));
-        container
+        container.style.setProperty("--pos", `${currentPercent}%`);
+        handle.setAttribute("aria-valuenow", Math.round(currentPercent));
+      };
+
+      const updateFromClientX = (clientX) => {
+        const rect = container.getBoundingClientRect();
+        const percent = ((clientX - rect.left) / rect.width) * 100;
+        setPosition(percent);
+      };
+
+      container.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        container.setPointerCapture(e.pointerId);
+        updateFromClientX(e.clientX);
+      });
+
+      container.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        updateFromClientX(e.clientX);
+      });
+
+      const stopDrag = () => { dragging = false; };
+      container.addEventListener("pointerup", stopDrag);
+      container.addEventListener("pointercancel", stopDrag);
+
+      handle.addEventListener("keydown", (e) => {
+        const step = e.shiftKey ? 10 : 2;
+        if (e.key === "ArrowLeft")  { e.preventDefault(); setPosition(currentPercent - step); }
+        if (e.key === "ArrowRight") { e.preventDefault(); setPosition(currentPercent + step); }
+      });
+
+      gallery.appendChild(card);
+    });
+  </script>
+</body>
+</html>
