@@ -24,18 +24,18 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 2rem 1rem 4rem;
+      padding: 1.5rem 0.75rem 3rem;
       line-height: 1.5;
     }
 
     header {
       max-width: 960px;
-      margin: 0 auto 2.5rem;
+      margin: 0 auto 2rem;
       text-align: center;
     }
 
     header h1 {
-      font-size: 1.75rem;
+      font-size: 1.6rem;
       font-weight: 600;
       margin-bottom: 0.4rem;
     }
@@ -45,18 +45,32 @@
       font-size: 0.95rem;
     }
 
-    .gallery {
+    .gallery,
+    .extras {
       max-width: 960px;
       margin: 0 auto;
       display: grid;
-      gap: 2.5rem;
+      gap: 2rem;
+    }
+
+    .extras {
+      margin-top: 2.5rem;
     }
 
     .card {
       background: var(--surface);
       border-radius: var(--radius);
-      padding: 1rem;
+      padding: 0.75rem;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (min-width: 600px) {
+      body {
+        padding: 2rem 1rem 4rem;
+      }
+      .card {
+        padding: 1rem;
+      }
     }
 
     .card-title {
@@ -154,23 +168,40 @@
 
     .label-before { left: 12px; }
     .label-after  { right: 12px; }
+
+    .static-img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      background: #000;
+    }
   </style>
 </head>
 <body>
   <header>
     <h1>Silver vs. Black Fixtures</h1>
-    <p>Drag the slider or click anywhere on an image to compare.</p>
+    <p>Drag the slider or tap anywhere on an image to compare.</p>
   </header>
 
   <main class="gallery" id="gallery"></main>
 
+  <section class="extras" aria-label="Additional images">
+    <div class="card">
+      <img class="static-img" src="prop_maintenance.png" alt="Property maintenance 1" />
+    </div>
+    <div class="card">
+      <img class="static-img" src="prop_maintenance2.png" alt="Property maintenance 2" />
+    </div>
+  </section>
+
   <script>
-    // Update titles or add/remove pairs here as needed
     const pairs = [
-      { title: "Vanity 1",         before: "before0.jpeg", after: "after0.jpeg" },
-      { title: "Shower",           before: "before1.jpeg", after: "after1.jpeg" },
-      { title: "Doors & Hallway",  before: "before2.jpeg", after: "after2.jpeg" },
-      { title: "Vanity 2",         before: "before3.jpeg", after: "after3.jpeg" },
+      { title: "Vanity 1",         before: "before1.jpeg", after: "after1.jpeg" },
+      { title: "Shower",           before: "before2.jpeg", after: "after2.jpeg" },
+      { title: "Doors & Hallway",  before: "before3.jpeg", after: "after3.jpeg" },
+      { title: "Vanity 2",         before: "before4.jpeg", after: "after4.jpeg" },
     ];
 
     const gallery = document.getElementById("gallery");
@@ -210,39 +241,4 @@
 
       const setPosition = (percent) => {
         currentPercent = Math.max(0, Math.min(100, percent));
-        container.style.setProperty("--pos", `${currentPercent}%`);
-        handle.setAttribute("aria-valuenow", Math.round(currentPercent));
-      };
-
-      const updateFromClientX = (clientX) => {
-        const rect = container.getBoundingClientRect();
-        const percent = ((clientX - rect.left) / rect.width) * 100;
-        setPosition(percent);
-      };
-
-      container.addEventListener("pointerdown", (e) => {
-        dragging = true;
-        container.setPointerCapture(e.pointerId);
-        updateFromClientX(e.clientX);
-      });
-
-      container.addEventListener("pointermove", (e) => {
-        if (!dragging) return;
-        updateFromClientX(e.clientX);
-      });
-
-      const stopDrag = () => { dragging = false; };
-      container.addEventListener("pointerup", stopDrag);
-      container.addEventListener("pointercancel", stopDrag);
-
-      handle.addEventListener("keydown", (e) => {
-        const step = e.shiftKey ? 10 : 2;
-        if (e.key === "ArrowLeft")  { e.preventDefault(); setPosition(currentPercent - step); }
-        if (e.key === "ArrowRight") { e.preventDefault(); setPosition(currentPercent + step); }
-      });
-
-      gallery.appendChild(card);
-    });
-  </script>
-</body>
-</html>
+        container
